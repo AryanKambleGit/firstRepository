@@ -1,0 +1,23 @@
+app.python : from flask import Flask, render_template, request
+import numpy as np
+
+app = Flask(_name_)
+
+# Dummy prediction logic
+def predict_admission(features):
+    gre, toefl, rating, sop, lor, cgpa, research = features
+    score = (gre/340)*0.2 + (toefl/120)*0.2 + (rating/5)*0.1 + (sop/5)*0.1 + (lor/5)*0.1 + (cgpa/10)*0.2 + (research)*0.1
+    return round(score, 2)
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    data = [float(request.form.get(key)) for key in ['gre', 'toefl', 'rating', 'sop', 'lor', 'cgpa', 'research']]
+    chance = predict_admission(data)
+    return render_template('result.html', chance=chance)
+
+if _name_ == '_main_':
+    app.run(debug=True)
